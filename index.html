@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bambini Toys - Brinquedos de madeira, educativos, Montessori e artigos premium de estilo escandinavo para crianças.">
+    <title>Bambini Toys | Brinquedos Educativos & Montessori Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="index.css?v=2">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="logo-btn"><img src="images/logo.png" alt="Bambini Toys" class="logo-img"></a>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" id="nav-shop">Loja</a>
+                <a href="#" class="nav-link" id="nav-policies">Políticas & Termos</a>
+                <a href="#" class="nav-link" id="nav-contacts">Contactos</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="cart-trigger" id="cart-trigger-btn" aria-label="Abrir Carrinho">
+                    <i data-feather="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-badge-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Views Wrapper -->
+    <main class="view-wrapper">
+        
+        <!-- VIEW: SHOP -->
+        <section id="view-shop" class="app-view active">
+            <!-- Hero Section -->
+            <div class="hero-section-new">
+                <a href="#products-grid-section" class="hero-banner-link">
+                    <img src="images/hero_banner.png" alt="Coleção de Brinquedos Bambini - Aprendizagem e Diversão" class="hero-banner-img">
+                </a>
+            </div>
+
+            <!-- Features Bar (Builds Trust for SIBS) -->
+            <div class="features-bar">
+                <div class="feature-item">
+                    <i data-feather="truck"></i>
+                    <div>
+                        <h3>Envio Rápido</h3>
+                        <p>Entrega em 48/72h para Portugal Continental</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i data-feather="refresh-cw"></i>
+                    <div>
+                        <h3>Devoluções Simples</h3>
+                        <p>Até 14 dias para livre resolução</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i data-feather="shield"></i>
+                    <div>
+                        <h3>Pagamento Seguro</h3>
+                        <p>Garantido por MB Way, Multibanco e Cartões</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products-grid-section" class="products-section">
+                <h2 class="section-title">Brinquedos Premium</h2>
+                <p class="section-subtitle">Peças ecológicas em madeira e materiais sustentáveis para aprender e brincar.</p>
+                
+                <!-- Category Filter Bar -->
+                <div class="category-filter-bar" id="category-filter-bar">
+                    <button class="filter-btn active" data-category="all">Todos</button>
+                    <button class="filter-btn" data-category="madeira">Madeira</button>
+                    <button class="filter-btn" data-category="educativo">Educativos</button>
+                    <button class="filter-btn" data-category="texteis">Têxteis & Peluches</button>
+                    <button class="filter-btn" data-category="mobilidade">Mobilidade & Quarto</button>
+                </div>
+                
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be generated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: CHECKOUT -->
+        <section id="view-checkout" class="app-view">
+            <div class="checkout-container">
+                <div class="checkout-form-side">
+                    <h2>Finalizar Encomenda</h2>
+                    <form id="checkout-form" novalidate>
+                        <!-- Personal Info -->
+                        <div class="form-section">
+                            <h3><span class="step-num">1</span>Dados Pessoais</h3>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="checkout-name">Nome Completo *</label>
+                                    <input type="text" id="checkout-name" required placeholder="ex: João Silva">
+                                    <span class="error-msg">Por favor, introduza o seu nome.</span>
+                                </div>
+                            </div>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="checkout-email">E-mail *</label>
+                                    <input type="email" id="checkout-email" required placeholder="ex: joao@email.com">
+                                    <span class="error-msg">Introduza um e-mail válido.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-phone">Telemóvel *</label>
+                                    <input type="tel" id="checkout-phone" required pattern="[0-9]{9}" placeholder="ex: 912345678">
+                                    <span class="error-msg">Introduza um número com 9 dígitos.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-nif">NIF (Opcional - para fatura)</label>
+                                <input type="text" id="checkout-nif" pattern="[0-9]{9}" placeholder="ex: 501234567">
+                                <span class="error-msg">O NIF deve conter exatamente 9 dígitos.</span>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Address -->
+                        <div class="form-section">
+                            <h3><span class="step-num">2</span>Morada de Entrega</h3>
+                            <div class="form-group">
+                                <label for="checkout-address">Morada *</label>
+                                <input type="text" id="checkout-address" required placeholder="Rua, número, andar...">
+                                <span class="error-msg">A morada é obrigatória.</span>
+                            </div>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="checkout-zip">Código Postal *</label>
+                                    <input type="text" id="checkout-zip" required placeholder="1250-145" pattern="[0-9]{4}-[0-9]{3}">
+                                    <span class="error-msg">Use o formato 0000-000.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-city">Cidade *</label>
+                                    <input type="text" id="checkout-city" required placeholder="Lisboa">
+                                    <span class="error-msg">A cidade é obrigatória.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="form-section">
+                            <h3><span class="step-num">3</span>Método de Pagamento</h3>
+                            <div class="payment-methods-list">
+                                <!-- MB Way Option -->
+                                <label class="payment-option selected" for="pay-mbway">
+                                    <input type="radio" name="payment-method" id="pay-mbway" value="mbway" checked>
+                                    <div class="payment-option-details">
+                                        <div class="payment-option-header">
+                                            <strong>MB WAY</strong>
+                                            <span class="badge">Recomendado</span>
+                                        </div>
+                                        <p>Pague com telemóvel através da app MB WAY.</p>
+                                        <div class="payment-subform" id="subform-mbway">
+                                            <label for="mbway-phone">Número de Telemóvel MB WAY *</label>
+                                            <input type="tel" id="mbway-phone" required pattern="[0-9]{9}" placeholder="9xxxxxxxx">
+                                            <span class="error-msg">Introduza o telemóvel associado ao MB WAY.</span>
+                                        </div>
+                                    </div>
+                                    <img src="https://static.paymentwall.com/images/ps/mbway.png" alt="MB WAY" class="payment-logo-small" onerror="this.src='https://placehold.co/60x30/eaeaea/333333?text=MBWAY'">
+                                </label>
+
+                                <!-- Multibanco Option -->
+                                <label class="payment-option" for="pay-multibanco">
+                                    <input type="radio" name="payment-method" id="pay-multibanco" value="multibanco">
+                                    <div class="payment-option-details">
+                                        <div class="payment-option-header">
+                                            <strong>Multibanco</strong>
+                                        </div>
+                                        <p>Pagamento numa caixa multibanco ou Homebanking (geração de Entidade/Referência).</p>
+                                    </div>
+                                    <img src="https://static.paymentwall.com/images/ps/multibanco.png" alt="Multibanco" class="payment-logo-small" onerror="this.src='https://placehold.co/60x30/eaeaea/333333?text=MB'">
+                                </label>
+
+                                <!-- Credit Card Option -->
+                                <label class="payment-option" for="pay-card">
+                                    <input type="radio" name="payment-method" id="pay-card" value="card">
+                                    <div class="payment-option-details">
+                                        <div class="payment-option-header">
+                                            <strong>Cartão de Crédito / Débito</strong>
+                                        </div>
+                                        <p>Suporta cartões Visa, Mastercard e Maestro.</p>
+                                        <div class="payment-subform" id="subform-card" style="display: none;">
+                                            <div class="form-group">
+                                                <label for="card-number">Número do Cartão *</label>
+                                                <input type="text" id="card-number" placeholder="4000 1234 5678 9010" pattern="[0-9\s]{13,19}">
+                                                <span class="error-msg">Número de cartão inválido.</span>
+                                            </div>
+                                            <div class="form-group-row">
+                                                <div class="form-group">
+                                                    <label for="card-expiry">Validade *</label>
+                                                    <input type="text" id="card-expiry" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])\/[0-9]{2}">
+                                                    <span class="error-msg">Formato MM/AA.</span>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="card-cvc">CVC/CVV *</label>
+                                                    <input type="text" id="card-cvc" placeholder="123" pattern="[0-9]{3,4}">
+                                                    <span class="error-msg">3 ou 4 dígitos.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="payment-logos-group">
+                                        <img src="https://static.paymentwall.com/images/ps/visa.png" alt="Visa" class="payment-logo-small" onerror="this.src='https://placehold.co/40x20/eaeaea/333333?text=VISA'">
+                                        <img src="https://static.paymentwall.com/images/ps/mastercard.png" alt="Mastercard" class="payment-logo-small" onerror="this.src='https://placehold.co/40x20/eaeaea/333333?text=MC'">
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Legal Checkboxes (Strictly Required by SIBS) -->
+                        <div class="checkout-terms-checkboxes">
+                            <label class="checkbox-label" for="agree-terms">
+                                <input type="checkbox" id="agree-terms" required>
+                                <span>Li e aceito os <a href="#view-policies" class="text-link" id="link-terms-chk">Termos e Condições</a> da loja. *</span>
+                            </label>
+                            <label class="checkbox-label" for="agree-privacy">
+                                <input type="checkbox" id="agree-privacy" required>
+                                <span>Autorizo o tratamento dos meus dados conforme a <a href="#view-policies" class="text-link" id="link-privacy-chk">Política de Privacidade</a>. *</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-large" id="submit-order-btn">
+                            Confirmar & Pagar
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Checkout Summary Side -->
+                <div class="checkout-summary-side">
+                    <div class="summary-card">
+                        <h3>Resumo da Encomenda</h3>
+                        <div class="summary-items" id="checkout-summary-items">
+                            <!-- Items will be populated dynamically -->
+                        </div>
+                        <div class="summary-totals">
+                            <div class="totals-line">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">0,00 €</span>
+                            </div>
+                            <div class="totals-line">
+                                <span>Envio (CTT Expresso)</span>
+                                <span id="checkout-shipping">0,00 €</span>
+                            </div>
+                            <div class="totals-line vat-note">
+                                <span>IVA Incluído (23%)</span>
+                                <span id="checkout-vat">0,00 €</span>
+                            </div>
+                            <hr>
+                            <div class="totals-line total-highlight">
+                                <span>Total a Pagar</span>
+                                <span id="checkout-total">0,00 €</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: ORDER SUCCESS / PAYMENT INSTRUCTIONS -->
+        <section id="view-order-success" class="app-view">
+            <div class="success-container">
+                <div class="success-card">
+                    <div class="success-icon-wrapper">
+                        <i data-feather="check-circle" class="success-icon"></i>
+                    </div>
+                    <h1>Encomenda Recebida!</h1>
+                    <p class="success-intro">Obrigado pela sua compra na Bambini Toys. A sua encomenda foi registada com sucesso e está a aguardar pagamento.</p>
+                    
+                    <div class="order-details-box">
+                        <p><strong>Número da Encomenda:</strong> <span id="success-order-id">#JYT-879102</span></p>
+                        <p><strong>Total a Pagar:</strong> <span id="success-order-total" class="total-text">0,00 €</span></p>
+                    </div>
+
+                    <!-- Payment Instructions Content Area -->
+                    <div class="payment-instructions" id="success-payment-instructions">
+                        <!-- Dynamic payment instructions based on method selected -->
+                    </div>
+
+                    <div class="customer-warning-box">
+                        <i data-feather="info"></i>
+                        <p>O comprovativo e os dados de envio foram enviados para o e-mail: <strong id="success-customer-email">cliente@email.com</strong>. A sua encomenda será expedida assim que confirmarmos o pagamento.</p>
+                    </div>
+
+                    <div class="success-actions">
+                        <a href="#" class="btn btn-primary" id="success-back-shop">Voltar à Loja</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: POLICIES & TERMS -->
+        <section id="view-policies" class="app-view">
+            <div class="policies-container">
+                <!-- Sidebar navigation for policies -->
+                <aside class="policies-sidebar">
+                    <button class="policy-tab-btn active" data-tab="terms">Termos e Condições</button>
+                    <button class="policy-tab-btn" data-tab="privacy">Política de Privacidade</button>
+                    <button class="policy-tab-btn" data-tab="shipping">Envio e Entrega</button>
+                    <button class="policy-tab-btn" data-tab="returns">Trocas e Devoluções</button>
+                    <button class="policy-tab-btn" data-tab="disputes">Resolução de Litígios</button>
+                </aside>
+
+                <!-- Policy texts contents -->
+                <article class="policies-content">
+                    
+                    <!-- TAB: Terms and Conditions -->
+                    <div class="policy-tab-pane active" id="pane-terms">
+                        <h1>Termos e Condições de Utilização</h1>
+                        <p class="last-updated">Última atualização: 6 de junho de 2026</p>
+                        
+                        <h3>1. Âmbito e Objeto</h3>
+                        <p>Os presentes Termos e Condições regulam as vendas e o acesso ao website da marca <strong>Bambini Toys</strong>, gerida legalmente por <strong>THIAGO ARAUJO DA SILVA (Titular da Bambini Toys)</strong>, com o NIF PT 314 734 104 e sede na Rua Padre Porfírio Alves, 4480-833 Porto, Portugal, com enquadramento tributário em IRS Categoria B e atividade registada sob o CAE Principal 47910 (Atividades de Serviços de Intermediação no Comércio a Retalho Não Especializado). A declaração oficial de início/alteração de atividade encontra-se disponível para consulta e auditoria na nossa página de Contactos.</p>
+                        <p>A navegação no site, bem como a compra de qualquer produto, implica a aceitação integral de todos os pontos deste documento por parte do utilizador/cliente.</p>
+
+                        <h3>2. Informação sobre Produtos e Preços</h3>
+                        <p>A Bambini Toys apresenta a informação relativa às características essenciais dos produtos através de descrições e fotografias ilustrativas. Os preços indicados no catálogo do website são apresentados em Euros (€) e incluem o Imposto sobre o Valor Acrescentado (IVA) à taxa legal em vigor em Portugal (atualmente 23%).</p>
+                        <p>Reservamo-nos o direito de alterar os preços, produtos ou promoções a qualquer momento, sendo que ao cliente será sempre aplicado o preço em vigor no momento da confirmação da encomenda.</p>
+
+                        <h3>3. Processo de Compra e Pagamento</h3>
+                        <p>Para efetuar uma encomenda, o cliente deve adicionar os produtos desejados ao carrinho de compras, aceder ao checkout, preencher os seus dados de contacto e envio, e proceder ao pagamento escolhendo uma das seguintes modalidades seguras providenciadas pela SIBS:</p>
+                        <ul>
+                            <li><strong>MB WAY:</strong> O cliente insere o número de telemóvel e confirma o pagamento na aplicação móvel MB WAY no prazo de 5 minutos.</li>
+                            <li><strong>Multibanco:</strong> Serão gerados dados de Entidade, Referência e Montante. O pagamento deve ser efetuado no prazo de 24 horas numa caixa Multibanco ou através do seu Homebanking.</li>
+                            <li><strong>Cartão de Crédito/Débito (Visa, Mastercard):</strong> O processamento é realizado de forma segura, com transmissão cifrada dos dados bancários do utilizador.</li>
+                        </ul>
+
+                        <h3>4. Entrega e Custos de Envio</h3>
+                        <p>Todas as encomendas são enviadas via CTT Expresso. O envio tem um custo fixo de 4,90€ para Portugal Continental, sendo gratuito para encomendas com valor total igual ou superior a 50,00€. Os prazos de entrega estimados são de 2 a 3 dias úteis para Portugal Continental.</p>
+
+                        <h3>5. Direito de Livre Resolução (Devoluções)</h3>
+                        <p>O cliente tem o direito de resolver o contrato de compra sem indicar qualquer motivo, no prazo de <strong>14 dias seguidos</strong> a contar do dia em que adquire a posse física do produto, em conformidade com o Decreto-Lei n.º 24/2014. Mais detalhes no separador "Trocas e Devoluções".</p>
+
+                        <h3>6. Propriedade Intelectual</h3>
+                        <p>Todos os conteúdos presentes neste website (textos, imagens, logótipos, design) são propriedade da Bambini Toys. Qualquer reprodução ou utilização não autorizada é estritamente proibida.</p>
+
+                        <h3>7. Lei Aplicável e Foro</h3>
+                        <p>O presente contrato rege-se pela lei portuguesa. Para a resolução de qualquer litígio emergente da interpretação ou execução deste acordo, será competente o Tribunal de Comarca de Lisboa, com renúncia expressa a qualquer outro.</p>
+                    </div>
+
+                    <!-- TAB: Privacy Policy -->
+                    <div class="policy-tab-pane" id="pane-privacy">
+                        <h1>Política de Privacidade</h1>
+                        <p class="last-updated">Última atualização: 6 de junho de 2026</p>
+                        
+                        <h3>1. Responsável pelo Tratamento de Dados</h3>
+                        <p>A entidade responsável pela recolha e tratamento de dados pessoais no website da Bambini Toys é o titular <strong>THIAGO ARAUJO DA SILVA (Bambini Toys)</strong>, com o NIF PT 314 734 104, sediado na Rua Padre Porfírio Alves, 4480-833 Porto, Portugal. O contacto de e-mail dedicado à privacidade é <strong>privacidade@bambinitoys.com</strong>.</p>
+
+                        <h3>2. Dados Recolhidos e Finalidade</h3>
+                        <p>Os dados pessoais dos utilizadores são recolhidos e processados exclusivamente para as seguintes finalidades:</p>
+                        <ul>
+                            <li><strong>Processamento de Encomendas:</strong> O seu nome, morada de envio, e-mail, contacto telefónico e NIF (se fornecido) são necessários para faturar e entregar os produtos comprados.</li>
+                            <li><strong>Apoio ao Cliente:</strong> Tratamento de pedidos de informação e reclamações enviadas através dos nossos canais de contacto.</li>
+                        </ul>
+                        <p>O preenchimento dos campos assinalados com asterisco (*) no checkout é obrigatório para podermos processar a sua compra.</p>
+
+                        <h3>3. Partilha de Dados com Terceiros</h3>
+                        <p>Para o cumprimento contratual de entrega e faturação, os seus dados pessoais serão partilhados estritamente com:</p>
+                        <ul>
+                            <li>A transportadora (CTT Expresso), para realizar a entrega na morada.</li>
+                            <li>A plataforma de processamento de pagamentos (SIBS), para validar e receber as transações financeiras com segurança.</li>
+                            <li>Autoridades Tributárias e Aduaneiras, para fins de faturação fiscal em conformidade com a legislação portuguesa.</li>
+                        </ul>
+
+                        <h3>4. Conservação dos Dados</h3>
+                        <p>Os dados relacionados com a compra e faturação serão conservados pelo período legal obrigatório de 10 anos, de acordo com o Código de Processo Tributário. Os dados de apoio ao cliente serão eliminados após a conclusão do pedido correspondente.</p>
+
+                        <h3>5. Direitos do Utilizador</h3>
+                        <p>Nos termos do Regulamento Geral sobre a Proteção de Dados (RGPD), o utilizador tem o direito de aceder aos seus dados pessoais, solicitar a sua retificação, eliminação, limitação do tratamento, oposição ao tratamento e a portabilidade dos dados. Para exercer estes direitos, deverá enviar um e-mail para <strong>privacidade@bambinitoys.com</strong> com o seu pedido.</p>
+                    </div>
+
+                    <!-- TAB: Shipping and Delivery -->
+                    <div class="policy-tab-pane" id="pane-shipping">
+                        <h1>Política de Envio e Entrega</h1>
+                        <p class="last-updated">Última atualização: 6 de junho de 2026</p>
+                        
+                        <h3>1. Cobertura Geográfica</h3>
+                        <p>A Bambini Toys realiza envios para Portugal Continental e Regiões Autónomas dos Açores e da Madeira. Não efetuamos envios internacionais de forma automática pelo website. Para envios internacionais, por favor contacte o nosso apoio ao cliente.</p>
+
+                        <h3>2. Prazos de Preparação e Entrega</h3>
+                        <p>Após a confirmação do pagamento, procedemos à preparação e envio da encomenda:</p>
+                        <ul>
+                            <li><strong>Portugal Continental:</strong> Envio em até 24 horas úteis. O prazo de entrega nos CTT Expresso é de <strong>24 a 48 horas úteis</strong> (de segunda a sexta-feira).</li>
+                            <li><strong>Açores e Madeira:</strong> O prazo de entrega varia entre <strong>3 a 7 dias úteis</strong>, dependendo da ilha de destino e do tipo de trânsito disponível.</li>
+                        </ul>
+
+                        <h3>3. Custos de Envio (Portes)</h3>
+                        <p>Os custos de envio são calculados e apresentados no carrinho antes de finalizar a compra:</p>
+                        <ul>
+                            <li><strong>Portugal Continental:</strong> Tarifa fixa de <strong>4,90 €</strong>. Oferta de portes em compras superiores a <strong>50,00 €</strong>.</li>
+                            <li><strong>Açores e Madeira:</strong> Tarifa fixa de <strong>9,90 €</strong>.</li>
+                        </ul>
+
+                        <h3>4. Rastreio da Encomenda</h3>
+                        <p>Logo que a sua encomenda seja entregue aos CTT Expresso, o cliente receberá um e-mail com o código de acompanhamento (tracking link), permitindo seguir o percurso do envio em tempo real no website dos CTT.</p>
+                    </div>
+
+                    <!-- TAB: Returns and Refunds -->
+                    <div class="policy-tab-pane" id="pane-returns">
+                        <h1>Política de Trocas e Devoluções</h1>
+                        <p class="last-updated">Última atualização: 6 de junho de 2026</p>
+                        
+                        <h3>1. Direito de Livre Resolução</h3>
+                        <p>Nos termos do Decreto-Lei n.º 24/2014, o consumidor dispõe de um prazo de <strong>14 dias seguidos</strong>, a contar do dia da entrega da encomenda na morada de destino, para rescindir o contrato sem custos adicionais e sem necessidade de indicar um motivo.</p>
+
+                        <h3>2. Condições dos Artigos para Devolução</h3>
+                        <p>Para que a devolução ou troca seja aceite pela Bambini Toys, os produtos devolvidos devem preencher obrigatoriamente os seguintes requisitos:</p>
+                        <ul>
+                            <li>Estar no mesmo estado em que foram entregues, sem sinais de uso ou danos.</li>
+                            <li>Estar acondicionados na embalagem original original completa.</li>
+                            <li>Conter todas as etiquetas, manuais e acessórios que acompanhavam o artigo.</li>
+                        </ul>
+
+                        <h3>3. Processo de Devolução</h3>
+                        <p>Para iniciar o processo de devolução, o cliente deve seguir os seguintes passos:</p>
+                        <ol>
+                            <li>Enviar um e-mail para <strong>devolucoes@bambinitoys.com</strong> no prazo dos 14 dias, indicando o número da encomenda e os artigos a devolver.</li>
+                            <li>Acondicionar o produto de forma segura e enviá-lo para a nossa morada de devoluções: <em>Bambini Toys, Rua Padre Porfírio Alves, 4480-833 Porto, Portugal</em>.</li>
+                            <li>Os custos de envio associados à devolução por livre resolução são da total responsabilidade do cliente.</li>
+                        </ol>
+
+                        <h3>4. Reembolso</h3>
+                        <p>Após a receção dos artigos no nosso armazém e verificação das condições descritas no ponto 2, processaremos o reembolso total do valor pago pelos artigos e pelos portes de envio iniciais (se aplicável), no prazo máximo de 14 dias úteis.</p>
+                        <p>O reembolso será efetuado pelo mesmo meio de pagamento utilizado na transação original (MB WAY, transferência bancária direta no caso de Multibanco ou estorno direto no Cartão de Crédito).</p>
+                    </div>
+
+                    <!-- TAB: Consumer Disputes -->
+                    <div class="policy-tab-pane" id="pane-disputes">
+                        <h1>Resolução de Litígios & Apoio</h1>
+                        <p class="last-updated">Última atualização: 6 de junho de 2026</p>
+                        
+                        <h3>Apoio ao Cliente</h3>
+                        <p>Para qualquer esclarecimento, dúvida, sugestão ou reclamação direta, poderá entrar em contacto com a nossa equipa através de:</p>
+                        <ul>
+                            <li><strong>E-mail:</strong> suporte@bambinitoys.com</li>
+                            <li><strong>Telefone:</strong> +351 210 123 456 (Chamada para a rede fixa nacional)</li>
+                            <li><strong>Horário:</strong> Segunda a Sexta-feira, das 09h00 às 18h00</li>
+                        </ul>
+
+                        <h3>Resolução Alternativa de Litígios de Consumo (RAL)</h3>
+                        <p>Em cumprimento da Lei n.º 144/2015, informamos que em caso de litígio decorrente de uma compra efetuada neste site, o consumidor pode recorrer a uma Entidade de Resolução Alternativa de Litígios (RAL):</p>
+                        <p><strong>Centro de Arbitragem de Conflitos de Consumo de Lisboa (CACCL)</strong><br>
+                        Morada: Rua dos Douradores, nº 116 - 2º, 1100 - 207 Lisboa<br>
+                        Contacto: +351 218 80 70 30<br>
+                        E-mail: juridico@centroarbitragemlisboa.pt<br>
+                        Web: <a href="http://www.centroarbitragemlisboa.pt" target="_blank" rel="noopener noreferrer">www.centroarbitragemlisboa.pt</a></p>
+                        <p>Pode consultar a lista completa e atualizada de todas as entidades RAL disponíveis em Portugal no Portal do Consumidor (<a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>).</p>
+
+                        <h3>Plataforma de Resolução de Litígios em Linha (RLL)</h3>
+                        <p>Para compras online ao abrigo do Regulamento (UE) nº 524/2013, o cliente também pode utilizar a Plataforma de Resolução de Litígios em Linha da Comissão Europeia, disponível para mediação de conflitos de consumo transfronteiriços e nacionais através do site oficial: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">ec.europa.eu/consumers/odr/</a>.</p>
+
+                        <h3>Livro de Reclamações Eletrónico</h3>
+                        <p>A Bambini Toys é aderente ao Livro de Reclamações Eletrónico de Portugal. Caso pretenda apresentar uma reclamação formal, poderá fazê-lo acedendo diretamente ao portal oficial através do link <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a>.</p>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+        <!-- VIEW: CONTACTS -->
+        <section id="view-contacts" class="app-view">
+            <div class="contacts-container">
+                <div class="contacts-info-card">
+                    <h1>Contacte a Bambini Toys</h1>
+                    <p class="contacts-intro">Dúvidas sobre produtos, encomendas ou apoio técnico? A nossa equipa de apoio ao cliente está disponível para ajudar.</p>
+                    
+                    <div class="contact-details-list">
+                        <div class="contact-detail-item">
+                            <i data-feather="mail" class="contact-icon"></i>
+                            <div>
+                                <h3>Correio Eletrónico</h3>
+                                <p><a href="mailto:suporte@bambinitoys.com" class="contact-link">suporte@bambinitoys.com</a></p>
+                                <p class="detail-sub">Respondemos em menos de 24 horas úteis.</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i data-feather="phone" class="contact-icon"></i>
+                            <div>
+                                <h3>Contacto Telefónico</h3>
+                                <p><a href="tel:+351915079349" class="contact-link">+351 915 079 349</a></p>
+                                <p class="detail-sub">Segunda a Sexta, das 09h00 às 18h00. (Chamada para a rede móvel nacional)</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i data-feather="map-pin" class="contact-icon"></i>
+                            <div>
+                                <h3>Sede Social</h3>
+                                <p>Bambini Toys (Titular: THIAGO ARAUJO DA SILVA)</p>
+                                <p>Rua Padre Porfírio Alves, 4480-833 Porto, Portugal</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i data-feather="file-text" class="contact-icon"></i>
+                            <div>
+                                <h3>Dados Fiscais</h3>
+                                <p>NIF: PT 314 734 104</p>
+                                <p>CAE: 47910 - Serviços de Intermediação no Comércio a Retalho Não Especializado</p>
+                                <span><a href="#comprovativo" class="text-link" id="link-go-comprovativo" style="font-size:0.85rem; margin-top:4px; display:inline-block;">Ver Comprovativo da AT</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts-form-card">
+                    <h2>Envie uma Mensagem</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Nome Completo *</label>
+                            <input type="text" id="contact-name" required placeholder="O seu nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">E-mail *</label>
+                            <input type="email" id="contact-email" required placeholder="O seu e-mail">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Assunto *</label>
+                            <input type="text" id="contact-subject" required placeholder="ex: Dúvida sobre produto">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Mensagem *</label>
+                            <textarea id="contact-message" rows="5" required placeholder="Escreva a sua mensagem aqui..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Enviar Mensagem</button>
+                    </form>
+                    <div id="contact-success-msg" class="contact-feedback-message" style="display:none;">
+                        <i data-feather="check-circle"></i>
+                        <span>Mensagem enviada com sucesso! Responderemos o mais breve possível.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Declaration (Comprovativo de Atividade) for SIBS review -->
+            <div class="compliance-activity-section" id="comprovativo-section">
+                <div class="compliance-header">
+                    <i data-feather="shield"></i>
+                    <div>
+                        <h2>Declaração de Atividade & CAE</h2>
+                        <p>Declaração oficial emitida pela Autoridade Tributária e Aduaneira (AT) de Portugal para efeitos de comércio eletrónico.</p>
+                    </div>
+                </div>
+                <div class="compliance-grid">
+                    <div class="compliance-table-side">
+                        <table class="compliance-table">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Sujeito Passivo</strong></td>
+                                    <td>IRS - Categoria B (Rendimentos Empresariais e Profissionais)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Titular da Loja</strong></td>
+                                    <td>THIAGO ARAUJO DA SILVA</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>NIF / Número Fiscal</strong></td>
+                                    <td>314 734 104</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CAE Principal Ativo</strong></td>
+                                    <td><strong>47910</strong> - Atividades de Serviços de Intermediação no Comércio a Retalho Não Especializado <span class="badge-status-activity active">Ativo</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CAE Secundário (Histórico)</strong></td>
+                                    <td>53201 - Outras Atividades Postais e de Correios, exceto Entregas ao Domicílio sem Tratamento ou Triagem (Fim: 14/12/2025)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Data de Alteração/Início</strong></td>
+                                    <td>14 de Dezembro de 2025 (Transição para CAE 47910)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Comprovativo Tributário</strong></td>
+                                    <td>Documento de Declaração de Alteração de Atividade (AT) homologado sob o Número de Documento: 9996N01603881</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="compliance-image-side">
+                        <div class="compliance-image-frame" id="btn-view-comprovativo">
+                            <img src="images/comprovativo_atividade.png" alt="Comprovativo AT - Declaração de Atividade">
+                            <div class="frame-overlay">
+                                <i data-feather="zoom-in"></i>
+                                <span>Ver Comprovativo Completo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        
+    </main>
+
+    <!-- Sidebar Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer-aside">
+        <div class="cart-drawer-header">
+            <h2>Carrinho de Compras (<span id="cart-drawer-count">0</span>)</h2>
+            <button class="cart-drawer-close" id="cart-drawer-close-btn" aria-label="Fechar Carrinho">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        
+        <div class="cart-drawer-items" id="cart-drawer-items-list">
+            <!-- Dynamic Cart Items list -->
+            <div class="cart-empty-message" id="cart-empty-message">
+                <i data-feather="shopping-bag" class="empty-icon"></i>
+                <p>O seu carrinho está vazio.</p>
+                <button class="btn btn-secondary" id="cart-empty-shop-btn">Continuar a Comprar</button>
+            </div>
+        </div>
+        
+        <div class="cart-drawer-footer" id="cart-drawer-footer-box" style="display: none;">
+            <div class="cart-totals-box">
+                <div class="cart-totals-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal-val">0,00 €</span>
+                </div>
+                <div class="cart-totals-row">
+                    <span>Portes de Envio</span>
+                    <span id="cart-shipping-val">4,90 €</span>
+                </div>
+                <div class="cart-totals-row total-highlight">
+                    <span>Total (C/ IVA)</span>
+                    <span id="cart-total-val">0,00 €</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="cart-checkout-btn">Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="product-modal-overlay">
+        <div class="product-modal">
+            <button class="modal-close" id="product-modal-close-btn" aria-label="Fechar Detalhes">
+                <i data-feather="x"></i>
+            </button>
+            <div class="modal-content-grid" id="product-modal-content">
+                <!-- Dynamically populated product details -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Lightbox Modal (For AT Activity certificate) -->
+    <div class="modal-overlay" id="doc-modal-overlay">
+        <div class="doc-modal">
+            <button class="modal-close" id="doc-modal-close-btn" aria-label="Fechar Documento">
+                <i data-feather="x"></i>
+            </button>
+            <div class="doc-modal-content">
+                <img src="images/comprovativo_atividade.png" alt="Comprovativo de Atividade - AT Completo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top-grid">
+            <div class="footer-col footer-info-col">
+                <span class="footer-logo"><img src="images/logo.png" alt="Bambini Toys" class="logo-img"></span>
+                <p class="footer-about">Uma marca dedicada a brinquedos educativos e artigos de madeira premium de estilo escandinavo, promovendo o desenvolvimento saudável e a imaginação das crianças.</p>
+                <!-- Company legal data - VERY CRITICAL for SIBS gate review -->
+                <div class="footer-legal-firm">
+                    <p><strong>Bambini Toys (Titular: THIAGO ARAUJO DA SILVA)</strong></p>
+                    <p>NIF: PT 314 734 104</p>
+                    <p>Rua Padre Porfírio Alves</p>
+                    <p>4480-833 Porto, Portugal</p>
+                    <p>CAE: 47910 - Serviços de Intermediação no Comércio a Retalho Não Especializado</p>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-shop">Loja de Brinquedos</a></li>
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-contacts">Contactos & Sede</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Informações Legais</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-terms">Termos e Condições</a></li>
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-privacy">Política de Privacidade</a></li>
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-shipping">Envio e Entrega</a></li>
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-returns">Trocas e Devoluções</a></li>
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-disputes">Resolução de Litígios</a></li>
+                    <li><a href="#" class="foot-nav-link" id="foot-nav-comprovativo">Comprovativo de Atividade (AT)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Apoio ao Cliente</h4>
+                <ul class="footer-contacts-list">
+                    <li>
+                        <i data-feather="mail"></i>
+                        <a href="mailto:suporte@bambinitoys.com">suporte@bambinitoys.com</a>
+                    </li>
+                    <li>
+                        <i data-feather="phone"></i>
+                        <a href="tel:+351915079349">+351 915 079 349</a>
+                    </li>
+                    <li class="phone-disclaimer">Chamada para a rede móvel nacional. Seg a Sex 09h-18h</li>
+                </ul>
+                
+                <!-- Complaints Book - MANDATORY for PT websites -->
+                <div class="complaints-book-container">
+                    <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" class="complaints-book-link" title="Aceder ao Livro de Reclamações Eletrónico">
+                        <svg class="lre-logo" viewBox="0 0 200 60" width="130" height="39">
+                            <rect width="200" height="60" fill="#1C3852" rx="4"/>
+                            <text x="15" y="27" fill="#FFFFFF" font-family="'Outfit', sans-serif" font-weight="700" font-size="12">LIVRO DE RECLAMAÇÕES</text>
+                            <text x="15" y="43" fill="#00E5FF" font-family="'Outfit', sans-serif" font-weight="500" font-size="11">ELETRÓNICO</text>
+                            <circle cx="170" cy="30" r="12" fill="#00E5FF" />
+                            <text x="166" y="34" fill="#1C3852" font-family="'Outfit', sans-serif" font-weight="700" font-size="14">i</text>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p class="copyright">&copy; 2026 Bambini Toys. Todos os direitos reservados. <a href="admin.html" class="admin-tiny-link" title="Área Restrita">·</a></p>
+                <!-- SIBS requirements: display payment icons cleanly -->
+                <div class="payment-methods-badges">
+                    <img src="https://static.paymentwall.com/images/ps/mbway.png" alt="MB WAY Badge" onerror="this.style.display='none'">
+                    <img src="https://static.paymentwall.com/images/ps/multibanco.png" alt="Multibanco Badge" onerror="this.style.display='none'">
+                    <img src="https://static.paymentwall.com/images/ps/visa.png" alt="Visa Badge" onerror="this.style.display='none'">
+                    <img src="https://static.paymentwall.com/images/ps/mastercard.png" alt="Mastercard Badge" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <button class="mobile-nav-item active" id="mob-nav-shop">
+            <i data-feather="home"></i>
+            <span>Loja</span>
+        </button>
+        <button class="mobile-nav-item" id="mob-nav-policies">
+            <i data-feather="file-text"></i>
+            <span>Políticas</span>
+        </button>
+        <button class="mobile-nav-item" id="mob-nav-contacts">
+            <i data-feather="mail"></i>
+            <span>Contactos</span>
+        </button>
+        <button class="mobile-nav-item" id="mob-nav-cart">
+            <div class="mob-cart-icon-wrapper">
+                <i data-feather="shopping-bag"></i>
+                <span class="cart-badge" id="mob-cart-badge-count">0</span>
+            </div>
+            <span>Carrinho</span>
+        </button>
+    </nav>
+
+    <!-- App Script -->
+    <script src="index.js?v=2"></script>
+</body>
+</html>

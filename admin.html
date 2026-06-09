@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Bambini Toys · Painel de Administração</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <img src="images/logo.png" alt="Bambini Toys" class="login-logo">
+            <h1 class="login-title">Painel de Administração</h1>
+            <p class="login-subtitle">Acesso restrito · Introduza a sua palavra-passe</p>
+
+            <form id="login-form" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="login-password">Palavra-passe</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+                <p class="login-hint">Palavra-passe inicial: <code>admin123</code> · pode alterar nas Definições.</p>
+                <p id="login-error" class="login-error" style="display:none;">Palavra-passe incorreta.</p>
+            </form>
+
+            <a href="index.html" class="login-back">← Voltar à loja</a>
+        </div>
+    </div>
+
+    <!-- ADMIN APP -->
+    <div id="admin-app" class="admin-app" style="display:none;">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="images/logo.png" alt="Bambini Toys" class="sidebar-logo">
+                <span class="sidebar-tag">Admin</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="sidebar-link active" data-view="dashboard">
+                    <i data-feather="home"></i><span>Painel</span>
+                </button>
+                <button class="sidebar-link" data-view="produtos">
+                    <i data-feather="box"></i><span>Produtos</span>
+                </button>
+                <button class="sidebar-link" data-view="encomendas">
+                    <i data-feather="shopping-bag"></i><span>Encomendas</span>
+                    <span class="sidebar-badge" id="badge-orders" style="display:none;">0</span>
+                </button>
+                <button class="sidebar-link" data-view="mensagens">
+                    <i data-feather="mail"></i><span>Mensagens</span>
+                    <span class="sidebar-badge" id="badge-messages" style="display:none;">0</span>
+                </button>
+                <button class="sidebar-link" data-view="definicoes">
+                    <i data-feather="settings"></i><span>Definições</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-foot-link" target="_blank" rel="noopener">
+                    <i data-feather="external-link"></i><span>Ver loja</span>
+                </a>
+                <button id="logout-btn" class="sidebar-foot-link">
+                    <i data-feather="log-out"></i><span>Sair</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="admin-main">
+
+            <!-- VIEW: DASHBOARD -->
+            <section id="view-dashboard" class="admin-view active">
+                <header class="admin-header">
+                    <h1>Painel</h1>
+                    <p>Visão geral da atividade da loja Bambini Toys.</p>
+                </header>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Produtos</span>
+                        <span class="kpi-value" id="kpi-products">0</span>
+                        <span class="kpi-meta" id="kpi-products-meta">no catálogo</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Encomendas</span>
+                        <span class="kpi-value" id="kpi-orders">0</span>
+                        <span class="kpi-meta" id="kpi-orders-meta">total registadas</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Receita Total</span>
+                        <span class="kpi-value" id="kpi-revenue">0,00 €</span>
+                        <span class="kpi-meta">soma das encomendas pagas</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Mensagens</span>
+                        <span class="kpi-value" id="kpi-messages">0</span>
+                        <span class="kpi-meta" id="kpi-messages-meta">0 por ler</span>
+                    </div>
+                </div>
+
+                <div class="dash-grid">
+                    <div class="panel">
+                        <header class="panel-header">
+                            <h2>Últimas Encomendas</h2>
+                            <button class="text-link" data-view-link="encomendas">Ver todas →</button>
+                        </header>
+                        <div id="dash-orders-list" class="panel-list"></div>
+                    </div>
+                    <div class="panel">
+                        <header class="panel-header">
+                            <h2>Stock Baixo</h2>
+                            <button class="text-link" data-view-link="produtos">Gerir produtos →</button>
+                        </header>
+                        <div id="dash-low-stock" class="panel-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: PRODUTOS -->
+            <section id="view-produtos" class="admin-view">
+                <header class="admin-header">
+                    <div>
+                        <h1>Produtos</h1>
+                        <p>Crie, edite ou remova artigos do catálogo.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-new-product">
+                        <i data-feather="plus"></i> Novo Produto
+                    </button>
+                </header>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width:80px;">Imagem</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Stock</th>
+                                <th style="width:120px;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW: ENCOMENDAS -->
+            <section id="view-encomendas" class="admin-view">
+                <header class="admin-header">
+                    <div>
+                        <h1>Encomendas</h1>
+                        <p>Histórico completo de encomendas dos clientes.</p>
+                    </div>
+                    <div class="filter-pills" id="orders-filter">
+                        <button class="pill active" data-filter="all">Todas</button>
+                        <button class="pill" data-filter="paid">Pagas</button>
+                        <button class="pill" data-filter="pending_payment">A aguardar</button>
+                    </div>
+                </header>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nº Encomenda</th>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Método</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th style="width:100px;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW: MENSAGENS -->
+            <section id="view-mensagens" class="admin-view">
+                <header class="admin-header">
+                    <div>
+                        <h1>Mensagens</h1>
+                        <p>Submissões do formulário de contacto da loja.</p>
+                    </div>
+                </header>
+
+                <div id="messages-list" class="messages-list"></div>
+            </section>
+
+            <!-- VIEW: DEFINICOES -->
+            <section id="view-definicoes" class="admin-view">
+                <header class="admin-header">
+                    <div>
+                        <h1>Definições</h1>
+                        <p>Segurança da conta e gestão de dados.</p>
+                    </div>
+                </header>
+
+                <div class="settings-grid">
+                    <div class="panel">
+                        <header class="panel-header">
+                            <h2>Palavra-passe</h2>
+                        </header>
+                        <form id="password-form" class="panel-form" novalidate>
+                            <div class="form-group">
+                                <label for="current-pw">Palavra-passe atual</label>
+                                <input type="password" id="current-pw" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-pw">Nova palavra-passe</label>
+                                <input type="password" id="new-pw" minlength="6" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-pw">Confirmar nova palavra-passe</label>
+                                <input type="password" id="confirm-pw" minlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Atualizar</button>
+                            <p id="pw-feedback" class="form-feedback"></p>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <header class="panel-header">
+                            <h2>Gestão de Dados</h2>
+                        </header>
+                        <div class="panel-form">
+                            <p class="settings-note">Os dados do admin são guardados localmente no navegador (<code>localStorage</code>).</p>
+                            <button class="btn btn-secondary" id="btn-export">
+                                <i data-feather="download"></i> Exportar dados (JSON)
+                            </button>
+                            <button class="btn btn-secondary" id="btn-reset-products">
+                                <i data-feather="refresh-ccw"></i> Restaurar produtos por defeito
+                            </button>
+                            <button class="btn btn-danger" id="btn-clear-orders">
+                                <i data-feather="trash-2"></i> Limpar todas as encomendas
+                            </button>
+                            <button class="btn btn-danger" id="btn-clear-messages">
+                                <i data-feather="trash-2"></i> Limpar todas as mensagens
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div id="product-modal" class="admin-modal-overlay">
+        <div class="admin-modal">
+            <header class="admin-modal-header">
+                <h2 id="product-modal-title">Novo Produto</h2>
+                <button class="admin-modal-close" data-close-modal="product-modal" aria-label="Fechar">
+                    <i data-feather="x"></i>
+                </button>
+            </header>
+            <form id="product-form" class="admin-modal-body" novalidate>
+                <input type="hidden" id="product-id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-title">Título *</label>
+                        <input type="text" id="product-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Categoria *</label>
+                        <select id="product-category" required>
+                            <option value="madeira">Madeira</option>
+                            <option value="educativo">Educativos</option>
+                            <option value="texteis">Têxteis & Peluches</option>
+                            <option value="mobilidade">Mobilidade & Quarto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-price">Preço (€) *</label>
+                        <input type="number" id="product-price" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">Stock *</label>
+                        <input type="number" id="product-stock" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-image">URL da imagem *</label>
+                    <input type="text" id="product-image" required placeholder="images/produto.png">
+                    <small class="form-help">Pode ser um caminho relativo (ex: <code>images/foto.png</code>) ou URL completo.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-description">Descrição *</label>
+                    <textarea id="product-description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-specs">Especificações (chave: valor por linha)</label>
+                    <textarea id="product-specs" rows="5" placeholder="Material: Madeira de Nogueira&#10;Dimensões: 30x12x4cm"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close-modal="product-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ORDER DETAIL MODAL -->
+    <div id="order-modal" class="admin-modal-overlay">
+        <div class="admin-modal admin-modal-lg">
+            <header class="admin-modal-header">
+                <h2 id="order-modal-title">Detalhe da Encomenda</h2>
+                <button class="admin-modal-close" data-close-modal="order-modal" aria-label="Fechar">
+                    <i data-feather="x"></i>
+                </button>
+            </header>
+            <div id="order-modal-body" class="admin-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div id="confirm-modal" class="admin-modal-overlay">
+        <div class="admin-modal admin-modal-sm">
+            <header class="admin-modal-header">
+                <h2 id="confirm-title">Confirmar</h2>
+            </header>
+            <div class="admin-modal-body">
+                <p id="confirm-text">Tem a certeza?</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirm-ok">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
